@@ -29,7 +29,7 @@ A aplicação utiliza a imagem base obrigatória `python:3.14-slim`.
 https://github.com/CesarAugusto88/RAS-Docker
 
 **Repositório deste projeto:**  
-[COLOQUE AQUI O LINK DO SEU GITHUB]
+https://github.com/pedrogsilvaifsp/projeto-flask.git
 
 ---
 
