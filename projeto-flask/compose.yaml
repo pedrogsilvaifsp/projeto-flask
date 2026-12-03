@@ -1,0 +1,51 @@
+services:
+
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: always
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$${MYSQL_ROOT_PASSWORD}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  flask:
+    build: .
+    container_name: flask_app
+    restart: always
+
+    env_file:
+      - .env
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+  server:
+    image: httpd:2.4
+    container_name: apache_server
+    restart: always
+
+    ports:
+      - "80:80"
+
+    volumes:
+      - ./httpd.conf:/usr/local/apache2/conf/httpd.conf:ro
+
+    depends_on:
+      - flask
+
+volumes:
+  mysql_data:

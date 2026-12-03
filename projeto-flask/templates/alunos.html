@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Alunos</title>
+</head>
+<body>
+    <h1>Lista de alunos cadastrados</h1>
+
+    {% for aluno in alunos %}
+        <div>
+            <p><strong>ID:</strong> {{ aluno.id }}</p>
+            <p><strong>Nome:</strong> {{ aluno.nome }}</p>
+            <p><strong>Email:</strong> {{ aluno.email }}</p>
+            <hr>
+        </div>
+    {% endfor %}
+
+    <a href="/">Voltar para o início</a>
+</body>
+</html>
